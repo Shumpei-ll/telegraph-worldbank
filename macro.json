@@ -31,16 +31,7 @@
               "intents": [
                 "*"
               ],
-              "description": "Use unemployment rate. Only World Bank series SL.UEM.TOTL.ZS, ILO modeled estimate of total unemployment as percent of the labor force, is supported.",
-              "accepted_fields": [
-                {
-                  "value": "unemployment rate",
-                  "description": "Total unemployment as percent of labor force, modeled ILO estimate.",
-                  "intents": [
-                    "*"
-                  ]
-                }
-              ]
+              "description": "Use the literal value \"unemployment rate\". World Bank series SL.UEM.TOTL.ZS, ILO modeled unemployment as a percentage of the labor force."
             },
             {
               "name": "country",

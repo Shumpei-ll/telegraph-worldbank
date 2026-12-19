@@ -103,3 +103,17 @@ test("All published annual observations and latest values in the built release",
     observations,
   );
 });
+
+test("Single allowed indicator is described without the unsupported array descriptor", async () => {
+  const response = await call("/manifests/macro.yaml", {
+    PUBLIC_ORIGIN: "https://miner.example",
+    MINER_SLUG: "annual-sample",
+  });
+  const doc = await response.json();
+  const field = doc.endpoints[0].params.query.required.find(
+    (param) => param.name === "indicator",
+  );
+  assert.equal(field.type, "string");
+  assert.match(field.description, /"unemployment rate"/);
+  assert.equal(field.accepted_fields, undefined);
+});
