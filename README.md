@@ -2,6 +2,16 @@
 
 This read-only service returns World Bank annual unemployment as a percentage of the labor force. It uses the modeled ILO estimate, series [SL.UEM.TOTL.ZS](https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS). The build extracts and indexes the series and retains the release date and attribution. The source page lists [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Historical estimates may change in future releases.
 
+## Public API
+
+[Japan in 2024](https://telegraph-worldbank.shumpei731.workers.dev/macro?indicator=unemployment+rate&country=JPN&year=2024) · [Latest observation for the UK](https://telegraph-worldbank.shumpei731.workers.dev/macro?indicator=unemployment+rate&country=GB) · [Health](https://telegraph-worldbank.shumpei731.workers.dev/healthz) · [Miner descriptor](https://telegraph-worldbank.shumpei731.workers.dev/manifests/macro.yaml)
+
+No API key is required. A request reads a single data release, so `latest` means the newest year for the selected series in that release. Check `data_vintage` and `retrieved_at` before comparing releases.
+
+```sh
+curl -fsS 'https://telegraph-worldbank.shumpei731.workers.dev/macro?indicator=unemployment+rate&country=JPN&year=2024'
+```
+
 ## Example
 
 `GET /macro?indicator=unemployment+rate&country=JP&year=2024` returns **2.5%** for Japan in the 2026-12-16 release. Selected fields from that response follow.
@@ -46,4 +56,8 @@ Open [the Japan 2024 example](http://127.0.0.1:8751/macro?indicator=unemployment
 
 ## Integration
 
-The single Intent is MACRO_ECONOMIC_INDICATOR_GENERAL. Configure PUBLIC_ORIGIN to the stable HTTPS origin and MINER_SLUG to a unique slug before registering. The YAML-compatible JSON descriptor is served at `/manifests/macro.yaml` and returns 503 until configured. Confirm the exact hosted bytes, test the endpoint and retain the version used for registration. The health check is `/healthz`. The bundle command performs a dry run. No cloud account or credentials are required for local testing.
+The single Intent is `MACRO_ECONOMIC_INDICATOR_GENERAL`. The hosted API uses the slug `shumpei-worldbank`. For a separate deployment, configure `PUBLIC_ORIGIN` to its stable HTTPS origin and `MINER_SLUG` to a new unique slug before registering. The YAML-compatible JSON descriptor is served at `/manifests/macro.yaml` and returns 503 until configured. Confirm the exact hosted bytes, test the endpoint and retain the version used for registration. The health check is `/healthz`. The bundle command performs a dry run. No cloud account or credentials are required for local testing.
+
+## Verification
+
+The test suite checks every country-year observation and latest value against the compiled release, and covers unsupported inputs and the manifest configuration. On 19 December 2026 the 16 December release contained 8,211 observations across 235 series including regional aggregates. Another 31 series had no observations. The public endpoint returned 2.5% for Japan in 2024, 3.638% for the United States in 2023, 4.746% for the UK in 2025 and 10.649% for Brazil in 2001. An explicit request for Japan in 1960 returned HTTP 404. These checks cover the API and the data release. Telegraph evaluates registered services separately.
