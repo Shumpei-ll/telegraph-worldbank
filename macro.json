@@ -1,0 +1,101 @@
+{
+  "version": "1",
+  "kind": "miner",
+  "slug": "__SLUG__",
+  "protocol": "generic",
+  "name": "World Bank historical unemployment",
+  "description": "Returns an exact World Bank SL.UEM.TOTL.ZS observation for the requested country and year. Omit year for the newest available observation, whose year is explicitly returned. Values are percentages, not fractions. Snapshot vintage and source are included. Missing country/year observations return an HTTP error, never a substitute year or zero.",
+  "base_url": "__BASE_URL__",
+  "auth": {
+    "type": "none"
+  },
+  "rate_limit_per_sec": 2,
+  "cache_ttl_sec": 60,
+  "circuit_threshold": 5,
+  "circuit_cooldown_seconds": 30,
+  "endpoints": [
+    {
+      "path": "/macro",
+      "external_path": "/macro",
+      "method": "GET",
+      "description": "Returns an exact World Bank SL.UEM.TOTL.ZS observation for the requested country and year. Omit year for the newest available observation, whose year is explicitly returned. Values are percentages, not fractions. Snapshot vintage and source are included. Missing country/year observations return an HTTP error, never a substitute year or zero.",
+      "intents": [
+        "MACRO_ECONOMIC_INDICATOR_GENERAL"
+      ],
+      "params": {
+        "query": {
+          "required": [
+            {
+              "name": "indicator",
+              "type": "string",
+              "intents": [
+                "*"
+              ],
+              "description": "Use unemployment rate. Only World Bank series SL.UEM.TOTL.ZS, ILO modeled estimate of total unemployment as percent of the labor force, is supported.",
+              "accepted_fields": [
+                {
+                  "value": "unemployment rate",
+                  "description": "Total unemployment as percent of labor force, modeled ILO estimate.",
+                  "intents": [
+                    "*"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "intents": [
+                "*"
+              ],
+              "description": "Country ISO3 or ISO2 code, or country name. Preserve the requested country. Unrecognized countries return a documented error."
+            }
+          ],
+          "optional": [
+            {
+              "name": "year",
+              "type": "integer",
+              "intents": [
+                "*"
+              ],
+              "description": "Exact calendar year between 1960 and 2100. Omit for latest available. Never substitute current year for an explicit historical year."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "semantics": {
+    "signal_mapping": {
+      "label_field": "answer"
+    },
+    "supported_intents": [
+      "MACRO_ECONOMIC_INDICATOR_GENERAL"
+    ]
+  },
+  "intent_mapping": {
+    "MACRO_ECONOMIC_INDICATOR_GENERAL": {
+      "endpoint": "/macro",
+      "input": {
+        "indicator": {
+          "from": "indicator",
+          "how": "Use unemployment rate. Only World Bank series SL.UEM.TOTL.ZS, ILO modeled estimate of total unemployment as percent of the labor force, is supported."
+        },
+        "country": {
+          "from": "country",
+          "how": "Country ISO3 or ISO2 code, or country name. Preserve the requested country. Unrecognized countries return a documented error."
+        },
+        "year": {
+          "from": "year",
+          "how": "Exact calendar year between 1960 and 2100. Omit for latest available. Never substitute current year for an explicit historical year."
+        }
+      },
+      "output": {
+        "rate_pct": {
+          "path": "rate_pct",
+          "unit": "percent"
+        }
+      }
+    }
+  }
+}

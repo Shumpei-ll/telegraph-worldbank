@@ -1,0 +1,10 @@
+{
+  "name": "worldbank-annual-unemployment",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "vars": {
+    "PUBLIC_ORIGIN": "",
+    "MINER_SLUG": "",
+  },
+}
